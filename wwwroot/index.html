@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#153139">
+  <title>TransitWeave · Timetable planner</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<header><a href="/">TransitWeave</a><span id="feed-label">Loading timetable</span></header>
+<main>
+  <section class="intro">
+    <h1>When a connection is missed.</h1>
+    <p>Plan against the published schedule. Then delay a trip or suspend a route to see how the journey changes.</p>
+  </section>
+  <div class="layout">
+    <form id="query" aria-labelledby="query-title">
+      <h2 id="query-title">Trip settings</h2>
+      <div class="fields">
+        <label>From<select id="from" required></select></label>
+        <label>To<select id="to" required></select></label>
+        <label>Travel date<input id="date" type="date" required></label>
+        <label>Leave at<input id="depart" type="time" value="08:00" required></label>
+      </div>
+      <fieldset>
+        <legend>Disruption</legend>
+        <label>Delayed trip<select id="delayTrip"></select></label>
+        <div class="fields">
+          <label>Delay <small>minutes</small><input id="delay" type="number" min="0" max="120" value="8" required></label>
+          <label>Transfer buffer <small>minutes</small><input id="buffer" type="number" min="0" max="30" value="2" required></label>
+        </div>
+        <label>Suspended route<select id="closed"></select></label>
+      </fieldset>
+      <button type="submit" id="compare" disabled>Compare journeys</button>
+      <p id="status" role="status">Loading stops and trips…</p>
+    </form>
+    <section class="diagram" aria-labelledby="diagram-title">
+      <div class="diagram-head"><h2 id="diagram-title">Route diagram</h2><span>Not to scale</span></div>
+      <canvas id="map" role="img" aria-label="Timetable links with the selected journeys highlighted."></canvas>
+      <p class="legend"><span class="swatch baseline"></span>Scheduled <span class="swatch changed"></span>With disruption</p>
+    </section>
+  </div>
+  <section class="results" id="results" aria-label="Journey comparison" hidden>
+    <article id="baseline"><h2>Scheduled</h2><div class="journey"></div></article>
+    <article id="changed"><h2>With disruption</h2><div class="journey"></div></article>
+  </section>
+</main>
+</body>
+</html>
