@@ -109,7 +109,10 @@ function draw() {
 async function compare(event) {
   event?.preventDefault();
   const inputs=Object.fromEntries(keys.map(key => [key,el(key).value]));
+  if (el("compare").disabled && event) return;
   el("compare").disabled=true;
+  el("swap").disabled=true;
+  el("results").setAttribute("aria-busy", "true");
   status.dataset.error="false";
   status.textContent="Scanning the timetable…";
   try {
@@ -120,6 +123,13 @@ async function compare(event) {
     active=inputs;
     renderResult("baseline",report.baseline);
     renderResult("changed",report.changed);
+    const change = report.changed && report.baseline
+      ? Math.round((report.changed.arrival - report.baseline.arrival) / 60) : null;
+    const summary = el("arrival-change");
+    summary.hidden = change === null;
+    if (change !== null) summary.textContent = change === 0
+      ? "Same arrival time"
+      : Math.abs(change) + (Math.abs(change) === 1 ? " minute" : " minutes") + (change > 0 ? " later" : " earlier");
     el("results").hidden=false;
     draw();
     status.textContent="Comparison updated.";
@@ -128,6 +138,8 @@ async function compare(event) {
     status.textContent=error.message;
   } finally {
     el("compare").disabled=false;
+    el("swap").disabled=false;
+    el("results").setAttribute("aria-busy", "false");
   }
 }
 
@@ -159,4 +171,9 @@ async function load() {
 }
 new ResizeObserver(draw).observe(el("map"));
 form.addEventListener("submit", compare);
+el("swap").addEventListener("click", () => {
+  const from = el("from"), to = el("to");
+  [from.value, to.value] = [to.value, from.value];
+  form.requestSubmit();
+});
 load();

@@ -12,12 +12,12 @@
 <header><a href="/">TransitWeave</a><span id="feed-label">Loading timetable</span></header>
 <main>
   <section class="intro">
-    <h1>When a connection is missed.</h1>
-    <p>Plan against the published schedule. Then delay a trip or suspend a route to see how the journey changes.</p>
+    <h1>Transit trip planner</h1>
+    <p>Compare a scheduled journey with the best route after a delay or suspension.</p>
   </section>
   <div class="layout">
     <form id="query" aria-labelledby="query-title">
-      <h2 id="query-title">Trip settings</h2>
+      <div class="form-heading"><h2 id="query-title">Trip settings</h2><button type="button" id="swap" class="secondary" disabled>Swap stops</button></div>
       <div class="fields">
         <label>From<select id="from" required></select></label>
         <label>To<select id="to" required></select></label>
@@ -42,7 +42,8 @@
       <p class="legend"><span class="swatch baseline"></span>Scheduled <span class="swatch changed"></span>With disruption</p>
     </section>
   </div>
-  <section class="results" id="results" aria-label="Journey comparison" hidden>
+  <section class="results" id="results" aria-label="Journey comparison" aria-busy="false" hidden>
+    <p id="arrival-change" class="arrival-change"></p>
     <article id="baseline"><h2>Scheduled</h2><div class="journey"></div></article>
     <article id="changed"><h2>With disruption</h2><div class="journey"></div></article>
   </section>

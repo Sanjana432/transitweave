@@ -12,7 +12,7 @@ dotnet run -- --self-test
 dotnet run -- --feed path/to/gtfs.zip
 ```
 
-Open [the local planner](http://127.0.0.1:8181). For the synthetic example, start at University Gate at 08:00 with a two-minute transfer buffer. The scheduled trip arrives at **08:19**. When BLUE1 runs eight minutes late, the suggested journey switches to the Lake Loop and arrives at **08:30**. Suspend Lake Loop and compare again. The best remaining trip arrives at **08:43**.
+Open [the local planner](http://127.0.0.1:8181). For the synthetic example, start at University Gate at 08:00 with a two-minute transfer buffer. The scheduled trip arrives at **08:19**. When BLUE1 runs eight minutes late, the suggested journey switches to the Lake Loop and arrives at **08:30**. Suspend Lake Loop and compare again. The best remaining trip arrives at **08:43**. Use **Swap stops** to check the return direction.
 
 To inspect service-day handling, leave University Gate at 00:04. The overnight trip at 00:09 comes from the previous service day's 24:09 row. For the one-day special, change the date to December 12, 2026.
 
