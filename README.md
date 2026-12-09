@@ -29,3 +29,5 @@ This bounded subset targets small, explicit schedules. It does not interpret fre
 The self-tests cover exact minimum transfers, staying onboard, delayed and suspended trips, a calendar exception, after-midnight boarding, unreachable stops, and an imported ZIP with quoted names and unordered stop sequences.
 
 - [GTFS Schedule reference](https://gtfs.org/documentation/schedule/reference/)
+
+[Engineering walkthrough](ENGINEERING.md) covers a reproducible comparison, the expected evidence, and the model boundary.
